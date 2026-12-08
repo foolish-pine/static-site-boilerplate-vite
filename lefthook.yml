@@ -12,3 +12,6 @@ pre-commit:
     - name: prettier
       run: npx prettier --write --ignore-unknown {staged_files}
       stage_fixed: true
+    - name: actionlint
+      run: mise exec -- actionlint {staged_files}
+      glob: ".github/workflows/*.{yml,yaml}"

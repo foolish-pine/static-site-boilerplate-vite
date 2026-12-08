@@ -1,15 +1,14 @@
 pre-commit:
-  parallel: true
+  piped: true
   jobs:
-    - name: lint-and-format
-      group:
-        piped: true
-        jobs:
-          - group:
-              parallel: true
-              jobs:
-                - run: npx eslint {staged_files} --fix
-                  glob: "*.js"
-                - run: npx stylelint {staged_files} --fix
-                  glob: "*.css"
-          - run: npx prettier {staged_files} --write --check --ignore-unknown
+    - name: eslint
+      run: npx eslint --fix --no-warn-ignored {staged_files}
+      glob: "*.js"
+      stage_fixed: true
+    - name: stylelint
+      run: npx stylelint --fix {staged_files}
+      glob: "src/**/*.css"
+      stage_fixed: true
+    - name: prettier
+      run: npx prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true

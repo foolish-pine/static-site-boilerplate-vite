@@ -30,7 +30,7 @@ npx lefthook install
 
 | Command           | Description               |
 | ----------------- | ------------------------- |
-| `npm start`       | Start dev server          |
+| `npm run dev`     | Start dev server          |
 | `npm run build`   | Production build          |
 | `npm run preview` | Preview build output      |
 | `npm run lint`    | Run linters               |

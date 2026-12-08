@@ -1,12 +1,12 @@
 import { resolve } from "path";
 import { defineConfig } from "vite";
 
-const root = resolve(__dirname, "src");
+const root = resolve(import.meta.dirname, "src");
 
 export default defineConfig({
   root,
   build: {
-    outDir: resolve(__dirname, "dist"),
+    outDir: resolve(import.meta.dirname, "dist"),
     rollupOptions: {
       input: {
         home: resolve(root, "index.html"),

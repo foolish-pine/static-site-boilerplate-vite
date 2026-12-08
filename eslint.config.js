@@ -1,29 +1,20 @@
 import js from "@eslint/js";
-import eslintConfigPrettier from "eslint-config-prettier";
+import { defineConfig, globalIgnores } from "eslint/config";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 import globals from "globals";
 
-export default [
-  {
-    ignores: ["dist/**"],
-  },
+export default defineConfig([
+  globalIgnores(["dist/"]),
   js.configs.recommended,
   {
-    languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-      },
-    },
-    plugins: {
-      "simple-import-sort": simpleImportSort,
-    },
+    plugins: { "simple-import-sort": simpleImportSort },
     rules: {
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
     },
   },
-  eslintConfigPrettier,
-];
+  {
+    files: ["src/**/*.js"],
+    languageOptions: { globals: globals.browser },
+  },
+]);

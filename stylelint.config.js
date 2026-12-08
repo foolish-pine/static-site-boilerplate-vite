@@ -5,5 +5,4 @@ export default {
     "selector-class-pattern": null,
     "selector-id-pattern": null,
   },
-  ignoreFiles: ["dist/**", "node_modules/**"],
 };

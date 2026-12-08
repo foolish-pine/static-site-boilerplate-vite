@@ -7,7 +7,7 @@ A [Vite](https://vite.dev/) starter kit for static site development.
 - [Vite](https://vite.dev/) for build and dev server
 - [ESLint](https://eslint.org/) / [Stylelint](https://stylelint.io/) / [Prettier](https://prettier.io/) for linting and formatting
 - [Lefthook](https://github.com/evilmartians/lefthook) for pre-commit linting
-- [GitHub Actions](https://github.com/features/actions) for PR linting
+- [GitHub Actions](https://github.com/features/actions) for linting and building on pull requests and pushes to `main`
 
 ## Requirements
 
@@ -35,6 +35,12 @@ pnpm exec lefthook install
 | `pnpm preview` | Preview build output      |
 | `pnpm lint`    | Run linters               |
 | `pnpm fix`     | Run linters with auto-fix |
+
+## Adding a page
+
+1. Create the HTML file in `src/` (e.g. `src/contact.html`).
+2. Add its entry script in `src/js/pages/` and its styles in `src/styles/pages/`, following the existing pages.
+3. Add the HTML file to `build.rollupOptions.input` in `vite.config.js`. Pages not listed there are left out of the build.
 
 ## Recommended IDE
 

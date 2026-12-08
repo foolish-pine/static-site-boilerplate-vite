@@ -2,15 +2,15 @@ pre-commit:
   piped: true
   jobs:
     - name: eslint
-      run: npx eslint --fix --no-warn-ignored {staged_files}
+      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
       glob: "*.js"
       stage_fixed: true
     - name: stylelint
-      run: npx stylelint --fix {staged_files}
+      run: pnpm exec stylelint --fix {staged_files}
       glob: "src/**/*.css"
       stage_fixed: true
     - name: prettier
-      run: npx prettier --write --ignore-unknown {staged_files}
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
       stage_fixed: true
     - name: actionlint
       run: mise exec -- actionlint {staged_files}

@@ -22,16 +22,30 @@ jobs:
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           minimum_release_age: "7d"
-      - name: Restore npm cache
+      - name: Get pnpm directories
+        id: pnpm-dirs
+        run: |
+          echo "store=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+          echo "cache=$(pnpm cache path)" >> "$GITHUB_OUTPUT"
+      - name: Restore pnpm store
+        id: pnpm-store-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.npm
-          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          path: ${{ steps.pnpm-dirs.outputs.store }}
+          key: pnpm-store-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: |
-            npm-${{ runner.os }}-
+            pnpm-store-${{ runner.os }}-
+      - name: Restore lockfile verification log
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ steps.pnpm-dirs.outputs.cache }}/lockfile-verified.jsonl
+          key: pnpm-lockfile-verified-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Lint files
-        run: npm run lint
+        run: pnpm lint
       - name: Build site
-        run: npm run build
+        run: pnpm build
+      - name: Prune pnpm store
+        if: steps.pnpm-store-cache.outputs.cache-hit != 'true'
+        run: pnpm store prune --yes

@@ -14,9 +14,9 @@
     "lint:prettier": "prettier . --check",
     "lint:stylelint": "stylelint \"src/**/*.css\"",
     "fix": "run-s fix:eslint fix:stylelint fix:prettier",
-    "fix:eslint": "npm run lint:eslint -- --fix",
-    "fix:prettier": "npm run lint:prettier -- --write",
-    "fix:stylelint": "npm run lint:stylelint -- --fix"
+    "fix:eslint": "pnpm lint:eslint --fix",
+    "fix:prettier": "pnpm lint:prettier --write",
+    "fix:stylelint": "pnpm lint:stylelint --fix"
   },
   "dependencies": {
     "destyle.css": "^4.0.1"
@@ -35,5 +35,11 @@
     "stylelint-config-recess-order": "7.10.2",
     "stylelint-config-standard": "41.1.0",
     "vite": "8.4.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "onFail": "error"
+    }
   }
 }

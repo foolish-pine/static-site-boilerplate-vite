@@ -6,8 +6,8 @@
     "#/*": "./src/*"
   },
   "scripts": {
-    "start": "vite --host",
-    "build": "vite build --emptyOutDir",
+    "dev": "vite",
+    "build": "vite build",
     "preview": "vite preview",
     "lint": "run-p lint:*",
     "lint:eslint": "eslint '**/*.js'",

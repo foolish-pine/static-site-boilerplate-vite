@@ -7,6 +7,7 @@ export default defineConfig({
   root,
   build: {
     outDir: resolve(import.meta.dirname, "dist"),
+    emptyOutDir: true,
     rollupOptions: {
       input: {
         home: resolve(root, "index.html"),

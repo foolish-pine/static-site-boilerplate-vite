@@ -11,12 +11,12 @@
     "preview": "vite preview",
     "lint": "run-p lint:*",
     "lint:eslint": "eslint .",
-    "lint:stylelint": "stylelint \"src/**/*.css\"",
     "lint:prettier": "prettier . --check",
-    "fix": "run-s fix:{eslint,stylelint,prettier}",
+    "lint:stylelint": "stylelint \"src/**/*.css\"",
+    "fix": "run-s fix:eslint fix:stylelint fix:prettier",
     "fix:eslint": "npm run lint:eslint -- --fix",
-    "fix:stylelint": "npm run lint:stylelint -- --fix",
-    "fix:prettier": "npm run lint:prettier -- --write"
+    "fix:prettier": "npm run lint:prettier -- --write",
+    "fix:stylelint": "npm run lint:stylelint -- --fix"
   },
   "dependencies": {
     "destyle.css": "^4.0.1"

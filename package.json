@@ -12,7 +12,7 @@
     "lint": "run-p lint:*",
     "lint:eslint": "eslint '**/*.js'",
     "lint:stylelint": "stylelint \"src/**/*.css\"",
-    "lint:prettier": "prettier . --check --ignore-unknown",
+    "lint:prettier": "prettier . --check",
     "fix": "run-s fix:{eslint,stylelint,prettier}",
     "fix:eslint": "npm run lint:eslint -- --fix",
     "fix:stylelint": "npm run lint:stylelint -- --fix",

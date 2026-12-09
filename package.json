@@ -31,7 +31,7 @@
     "postcss": "8.5.34",
     "postcss-preset-env": "11.6.3",
     "prettier": "3.10.1",
-    "stylelint": "18.1.0",
+    "stylelint": "18.2.0",
     "stylelint-config-recess-order": "7.10.2",
     "stylelint-config-standard": "41.1.0",
     "vite": "8.4.1"
